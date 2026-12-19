@@ -1,0 +1,22 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Fichiers de signature : à ne jamais publier
+*.jks
+*.keystore
+keystore.properties
+
+# APK (publiés dans les « Releases » GitHub, pas dans le dépôt)
+*.apk
+*.aab
+
+# Vercel
+.vercel/

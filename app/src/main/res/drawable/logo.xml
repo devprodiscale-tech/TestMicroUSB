@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo complet (carré arrondi + micro) pour l'en-tête de l'écran. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#FF9C8326"
+                android:centerColor="#FF4A3C0D"
+                android:endColor="#FF2E2608" />
+            <stroke android:width="1dp" android:color="#99DECD75" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_logo_foreground" />
+</layer-list>

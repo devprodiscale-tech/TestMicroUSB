@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité · Test Micro USB</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  body{margin:0;background:#F6F1DA;color:#2E2608;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  main{max-width:760px;margin:0 auto;padding:30px 20px 60px}
+  a{color:#7A6418} h1{font-size:30px} h2{font-size:19px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← Test Micro USB</a></p>
+<h1>Politique de confidentialité</h1>
+
+<h2>En bref</h2>
+<p>Test Micro USB ne collecte aucune donnée personnelle. Il n'y a ni compte, ni publicité, ni statistiques d'utilisation.</p>
+
+<h2>Le micro</h2>
+<p>L'application utilise le micro uniquement pour mesurer le niveau sonore, tester les micros et enregistrer quand vous le demandez. Le son n'est jamais envoyé sur Internet. Les enregistrements sont rangés sur votre téléphone, dans le dossier Musique/TestMicro, et vous pouvez les supprimer à tout moment.</p>
+
+<h2>Le diagnostic</h2>
+<p>L'assistant de diagnostic lit, sur le téléphone, les micros branchés, l'état du port USB, certains réglages et les permissions Micro des applications courantes (pour savoir si elles peuvent utiliser votre micro). Ces informations restent sur le téléphone.</p>
+
+<h2>L'IA hors ligne</h2>
+<p>Le modèle d'IA est téléchargé une seule fois depuis Hugging Face. Ensuite, vos questions et les réponses restent entièrement sur le téléphone.</p>
+
+<h2>L'IA en ligne (facultative)</h2>
+<p>Si vous touchez ChatGPT, Copilot ou Perplexity, l'application ouvre le site de ce service avec votre question, le modèle du téléphone, la liste des micros et le résultat du diagnostic. Vous pouvez voir ce texte avant l'envoi. Ces services ont leurs propres règles de confidentialité. Rien n'est envoyé si vous n'utilisez pas cette fonction.</p>
+
+<h2>Contact</h2>
+<p>Pour toute question, ouvrez un ticket (« Issues ») sur la <a class="repo" href="#">page GitHub du projet</a>.</p>
+</main>
+<script src="config.js"></script>
+<script>
+  document.querySelectorAll("a.repo").forEach(function (a) { a.href = "https://github.com/" + (window.GITHUB_REPO || ""); });
+</script>
+</body>
+</html>

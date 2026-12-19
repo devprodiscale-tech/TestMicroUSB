@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Micro crème/doré (#FCFAF0 → #DECD75) traversé par une onde turquoise (zone sûre : 21 à 87). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Tête du micro -->
+    <path android:pathData="M45.5,42a8.5,8.5 0,0 1,17 0v13a8.5,8.5 0,0 1,-17 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="45" android:startY="34"
+                android:endX="63" android:endY="64">
+                <item android:offset="0" android:color="#FFFCFAF0" />
+                <item android:offset="1" android:color="#FFDECD75" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Support en U -->
+    <path
+        android:pathData="M39.5,57v2a14.5,14.5 0,0 0,29 0v-2"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFDECD75" />
+
+    <!-- Pied -->
+    <path
+        android:pathData="M54,74v8"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFDECD75" />
+    <path
+        android:pathData="M46,83.5h16"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFDECD75" />
+
+    <!-- Onde lumineuse (halo) -->
+    <path
+        android:pathData="M22,55h9c4,0 6,-6 10,-6s9,13 13,13s7,-14 11,-14s6,7 10,7h11"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#552F9A85" />
+
+    <!-- Onde -->
+    <path
+        android:pathData="M22,55h9c4,0 6,-6 10,-6s9,13 13,13s7,-14 11,-14s6,7 10,7h11"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="22" android:startY="55"
+                android:endX="86" android:endY="55">
+                <item android:offset="0" android:color="#007CC7B5" />
+                <item android:offset="0.25" android:color="#FF7CC7B5" />
+                <item android:offset="0.6" android:color="#FF2F9A85" />
+                <item android:offset="1" android:color="#002F9A85" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

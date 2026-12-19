@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Micro USB : faites marcher votre micro USB-C sur Android</title>
+<meta name="description" content="Application Android gratuite pour tester un micro externe USB-C, trouver pourquoi le son ne passe pas et le faire fonctionner avec vos applications. Assistant de diagnostic et IA hors ligne.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#F6F1DA;--card:#FCFAF0;--card2:#F8F3E0;--stroke:#E6DBB0;--gold:#DECD75;--accent:#7A6418;--knob:#4A3C0D;--teal:#2F9A85;--blue:#3F5F9E;--text:#2E2608;--text2:#76683A;--red:#D8402B}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;align-items:center;gap:12px}
+  header img{width:40px;height:40px}
+  header b{font-size:18px}
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:30px 0 50px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 16px;letter-spacing:-.5px}
+  h1 span{color:var(--teal)}
+  .lead{font-size:18px;color:var(--text2);margin:0 0 26px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--card);text-decoration:none;font-weight:600;font-size:17px;padding:15px 26px;border-radius:40px;box-shadow:0 6px 20px rgba(122,100,24,.25)}
+  .btn:hover{background:var(--knob)}
+  .meta{font-size:13px;color:var(--text2);margin-top:12px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .badge{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:20px;background:rgba(47,154,133,.14);color:#1D6B5C;border:1px solid rgba(47,154,133,.5)}
+  .phone{justify-self:center;width:270px;border:8px solid var(--text);border-radius:40px;background:var(--bg);padding:16px 12px;box-shadow:0 30px 60px rgba(46,38,8,.25)}
+  .pc{background:linear-gradient(var(--card),var(--card2));border:1px solid var(--stroke);border-radius:18px;padding:12px 13px;margin-bottom:10px}
+  .ok{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#D9EFE7,#EEF6EE);border-color:rgba(47,154,133,.55)}
+  .dot{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;box-shadow:0 0 0 3px var(--card) inset}
+  .seg{display:flex;gap:3px;margin-top:8px}.seg i{flex:1;height:22px;border-radius:3px;background:var(--stroke)}
+  section{padding:40px 0}
+  h2{font-size:28px;margin:0 0 22px;letter-spacing:-.3px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:linear-gradient(var(--card),var(--card2));border:1px solid var(--stroke);border-radius:20px;padding:20px}
+  .card .ic{font-size:24px;color:var(--accent)}
+  .card h3{margin:8px 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--text2);font-size:14.5px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:14px 16px 14px 58px;position:relative}
+  ol.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--card);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .note{background:#F3EAC0;border:1px solid var(--stroke);border-radius:16px;padding:16px 18px;font-size:14.5px}
+  footer{padding:34px 0 50px;color:var(--text2);font-size:13.5px;border-top:1px solid var(--stroke);margin-top:30px}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.phone{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.svg" alt=""><b>Test Micro USB</b></header>
+
+  <div class="hero">
+    <div>
+      <h1>Votre micro USB-C ne marche pas ? <span>On trouve pourquoi.</span></h1>
+      <p class="lead">Une application Android gratuite qui teste votre micro externe, trouve ce qui bloque et vous emmène directement au bon réglage. Avec une IA qui fonctionne même sans Internet.</p>
+      <a class="btn" id="dl" href="#">⬇&nbsp; Télécharger l'application (APK)</a>
+      <div class="meta">Android 10 ou plus récent · 52 Mo · version 1.0 · gratuit, sans publicité</div>
+      <div class="badges"><span class="badge">Hors ligne</span><span class="badge">Aucun compte</span><span class="badge">Code source ouvert</span></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="pc ok"><div class="dot">✓</div><div><b style="font-size:14px">Micro externe OK</b><div style="font-size:11.5px;color:var(--text2)">USB Audio Device · le son passe</div></div></div>
+      <div class="pc"><div style="font-size:12px;font-weight:600">Niveau · −18 dB</div>
+        <div class="seg"><i style="background:var(--teal)"></i><i style="background:var(--teal)"></i><i style="background:var(--teal)"></i><i style="background:var(--teal)"></i><i style="background:var(--teal)"></i><i style="background:var(--teal)"></i><i style="background:#B8962A"></i><i></i><i></i><i></i></div></div>
+      <div class="pc"><div style="font-size:12.5px;font-weight:600">✦ Assistant de diagnostic</div><div style="font-size:11.5px;color:var(--text2);margin-top:4px">Cause la plus probable : TikTok n'a pas accès au micro.</div>
+        <div style="display:inline-block;margin-top:8px;font-size:11px;font-weight:600;background:var(--accent);color:var(--card);padding:5px 10px;border-radius:14px">Ouvrir les autorisations ›</div></div>
+      <div class="pc" style="background:linear-gradient(90deg,#2F9A85,#1D6B5C);color:var(--card);border:none"><b style="font-size:13px">✦ IA du téléphone · hors ligne</b></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ce que fait l'application</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🎙</div><h3>Test en direct</h3><p>Choisissez le micro, voyez le niveau, enregistrez et réécoutez. Vous savez tout de suite si le son passe.</p></div>
+      <div class="card"><div class="ic">🔎</div><h3>Identification</h3><p>Le micro est-il reconnu en USB ? Numérique ou analogique ? Et surtout : quel micro recevront l'appareil photo, TikTok ou WhatsApp ?</p></div>
+      <div class="card"><div class="ic">✦</div><h3>Assistant de diagnostic</h3><p>Il vérifie les permissions, le port USB-C, les réglages cachés et l'accès au micro, puis ouvre le bon écran de réglages.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>IA hors ligne</h3><p>Une vraie IA (Qwen 2.5) qui tourne dans le téléphone. Elle connaît votre diagnostic et répond à vos questions, sans Internet.</p></div>
+      <div class="card"><div class="ic">🌐</div><h3>IA en ligne gratuite</h3><p>Envoyez votre question et le diagnostic à ChatGPT, Copilot ou Perplexity, sans compte et sans clé.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Respect de la vie privée</h3><p>Aucune publicité, aucun compte, aucune donnée collectée. Les enregistrements restent sur votre téléphone.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Installer en 4 étapes</h2>
+    <ol class="steps">
+      <li><b>Téléchargez l'APK</b> depuis votre téléphone avec le bouton ci-dessus.</li>
+      <li><b>Ouvrez le fichier</b> téléchargé (notification ou dossier Téléchargements).</li>
+      <li><b>Autorisez l'installation</b> quand Android le demande (« Sources inconnues » / « Installer des applications inconnues »). Sur Xiaomi, touchez « Installer quand même » après l'analyse de sécurité.</li>
+      <li><b>Branchez votre micro</b>, ouvrez Test Micro USB et autorisez le micro.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="note"><b>À savoir.</b> Une application ne peut pas obliger les autres applications à utiliser un micro : c'est chaque application qui choisit. Test Micro USB vous dit lesquelles prendront votre micro externe et comment contourner celles qui ne le font pas (par exemple filmer avec Open Camera pour TikTok). L'IA hors ligne demande un téléchargement unique de 550 Mo à 1,6 Go.</div>
+  </section>
+
+  <footer>
+    Test Micro USB · application gratuite · <a class="repo" href="#">code source sur GitHub</a> · <a href="confidentialite.html">confidentialité</a>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script>
+  // Liens construits à partir de config.js (une seule ligne à modifier).
+  var repo = "https://github.com/" + (window.GITHUB_REPO || "");
+  document.getElementById("dl").href = repo + "/releases/latest/download/TestMicroUSB.apk";
+  document.querySelectorAll("a.repo").forEach(function (a) { a.href = repo; });
+</script>
+</body>
+</html>
