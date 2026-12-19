@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Uniquement pour l'assistant IA en ligne (pages publiques de ChatGPT, Copilot, Perplexity). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Mises à jour automatiques depuis les Releases GitHub (Android demande toujours confirmation). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="true" />
 
@@ -47,6 +49,11 @@
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Réponse de l'installateur Android pendant une mise à jour. -->
+        <receiver
+            android:name=".InstallResultReceiver"
+            android:exported="false" />
 
         <!-- IA hors ligne : garder la même instance quand on tourne l'écran (le modèle reste chargé). -->
         <activity

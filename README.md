@@ -24,6 +24,15 @@ bloque et ouvre directement le bon réglage du téléphone.
 
 Le détail complet (fonctionnement, limites, installation sur Xiaomi) est dans [LISEZ-MOI.md](LISEZ-MOI.md).
 
+## Mises à jour automatiques
+
+À chaque push sur `main`, GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml))
+compile un APK signé et publie une Release `v1.<numéro>`. Au démarrage, l'application consulte la dernière Release
+et propose la mise à jour (Android demande une confirmation « Installer »).
+
+La clé de signature est rangée dans les secrets du dépôt (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+`KEY_PASSWORD`). Si elle est perdue, les téléphones ne pourront plus se mettre à jour sans désinstaller l'application.
+
 ## Page de téléchargement
 
 Le dossier [`site/`](site) est une page statique (déployée sur Vercel). Le nom du dépôt se règle dans

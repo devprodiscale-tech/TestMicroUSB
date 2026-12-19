@@ -128,6 +128,11 @@ class MainActivity : Activity() {
     private lateinit var assistantButton: TextView
     private lateinit var assistantBody: LinearLayout
 
+    private lateinit var updateCard: LinearLayout
+    private var pendingRelease: AppRelease? = null
+    private var waitingInstallPermission = false
+    @Volatile private var updating = false
+
     private lateinit var aiQuestion: EditText
     private lateinit var aiPreview: TextView
     private var lastReport: Report? = null
@@ -191,6 +196,17 @@ class MainActivity : Activity() {
         buildUi()
         audioManager.registerAudioDeviceCallback(deviceCallback, handler)
         refreshDevices()
+        checkForUpdate()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Retour de l'écran « Installer des applis inconnues » : on reprend la mise à jour si c'est autorisé.
+        val release = pendingRelease
+        if (waitingInstallPermission && release != null && Updater.canInstall(this)) {
+            waitingInstallPermission = false
+            startUpdate(release)
+        }
     }
 
     override fun onStart() {
@@ -235,6 +251,11 @@ class MainActivity : Activity() {
         }
 
         root.addView(buildHeader(), matchWrap())
+        updateCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+        root.addView(updateCard, matchWrap().apply { topMargin = dp(12) })
         root.addView(buildHero(), matchWrap().apply { topMargin = dp(14) })
         root.addView(buildAssistantCard(), cardParams())
         root.addView(buildAiCard(), cardParams())
@@ -901,6 +922,75 @@ class MainActivity : Activity() {
             peak < 100 -> setHero(Tone.WARN, "Son très faible", "Parlez plus près du micro ou montez son volume.")
             else -> setHero(Tone.OK, "Le micro fonctionne", "Le son du micro externe arrive bien.")
         }
+    }
+
+    // ==================================================================== mises à jour automatiques
+
+    private fun checkForUpdate() {
+        Thread({
+            val release = try { Updater.findUpdate(applicationContext) } catch (e: Exception) { null }
+            if (release != null) handler.post { showUpdate(release) }
+        }, "maj").start()
+    }
+
+    private fun showUpdate(release: AppRelease, progress: String? = null, error: String? = null) {
+        pendingRelease = release
+        updateCard.removeAllViews()
+        updateCard.visibility = View.VISIBLE
+        updateCard.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(c("#D9EFE7"), c("#EEF6EE"))).apply {
+            cornerRadius = dpf(18f)
+            setStroke(dp(1), withAlpha(TEAL, 150))
+        }
+        updateCard.setPadding(dp(14), dp(12), dp(14), dp(12))
+
+        val button = text(if (progress != null) progress else "Mettre à jour", 13.5f, CARD_TOP, bold = true).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            background = ripple(rounded(if (progress != null) MUTED else TEAL, 20f), null)
+            isEnabled = progress == null
+            setOnClickListener { startUpdate(release) }
+        }
+        updateCard.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(column(
+                text("⬆  Nouvelle version ${release.versionName}", 15f, c("#1D6B5C"), bold = true),
+                text("Vous avez la ${Updater.currentVersionName(this@MainActivity)}.", 12f, TEXT_2),
+            ), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(button)
+        })
+        if (release.notes.isNotBlank()) {
+            updateCard.addView(text(release.notes, 12.5f, TEXT).apply { setPadding(0, dp(8), 0, 0) })
+        }
+        if (error != null) {
+            updateCard.addView(text(error, 12.5f, RED).apply { setPadding(0, dp(8), 0, 0) })
+        }
+    }
+
+    private fun startUpdate(release: AppRelease) {
+        if (updating) return
+        if (!Updater.canInstall(this)) {
+            // Une seule fois : Android demande d'autoriser cette application à installer ses mises à jour.
+            waitingInstallPermission = true
+            showUpdate(release, error = "Autorisez « Test Micro USB » à installer des applications, puis revenez ici.")
+            try { Updater.openInstallPermission(this) } catch (e: Exception) { }
+            return
+        }
+        updating = true
+        showUpdate(release, progress = "0 %")
+        Thread({
+            try {
+                Updater.downloadAndInstall(applicationContext, release) { percent ->
+                    handler.post { showUpdate(release, progress = "$percent %") }
+                }
+                handler.post { showUpdate(release, progress = "Installation…") }
+            } catch (e: Exception) {
+                handler.post { showUpdate(release, error = "Téléchargement impossible : ${e.message ?: "erreur réseau"}") }
+            } finally {
+                updating = false
+            }
+        }, "maj-telechargement").start()
     }
 
     // ==================================================================== assistant de diagnostic
