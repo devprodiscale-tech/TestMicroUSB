@@ -285,6 +285,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
             addView(text("Test Micro USB", 24f, TEXT, bold = true))
             addView(text("Diagnostic de votre micro externe", 13.5f, TEXT_2))
+            addView(text("Version ${Updater.currentVersionName(context)}", 11.5f, TEXT_2))
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             marginStart = dp(48)
             marginEnd = dp(48)
